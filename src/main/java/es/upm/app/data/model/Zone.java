@@ -16,7 +16,6 @@ import java.util.List;
 @Table(name = "zone")
 public class Zone {
 
-
     @Id
     @GeneratedValue
     @EqualsAndHashCode.Include
