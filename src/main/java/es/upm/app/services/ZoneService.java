@@ -5,18 +5,23 @@ import es.upm.app.data.model.Zone;
 import es.upm.app.data.model.Attraction;
 import es.upm.app.data.repositories.AttractionRepository;
 import es.upm.app.data.repositories.ParkRepository;
+import es.upm.app.data.repositories.ZoneRepository;
 import es.upm.app.services.exceptions.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 public class ZoneService {
+    private final ZoneRepository zoneRepository;
     private final ParkRepository parkRepository;
     private final AttractionRepository attractionRepository;
 
-    public ZoneService(ParkRepository parkRepository, AttractionRepository attractionRepository) {
+    public ZoneService(ZoneRepository zoneRepository, ParkRepository parkRepository, AttractionRepository attractionRepository) {
+        this.zoneRepository = zoneRepository;
         this.parkRepository = parkRepository;
         this.attractionRepository = attractionRepository;
     }
@@ -37,5 +42,9 @@ public class ZoneService {
 
         this.parkRepository.save(park);
         return newZone;
+    }
+
+    public Stream<Zone> findAll() {
+        return this.zoneRepository.findAll().stream();
     }
 }
