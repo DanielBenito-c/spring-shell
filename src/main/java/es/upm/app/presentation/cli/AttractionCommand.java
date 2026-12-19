@@ -16,7 +16,7 @@ public class AttractionCommand {
         this.validationHandler = validationHandler;
     }
 
-    //shell:>create-attraction --name Montaña rusa --minHeightCm 120 --capacity 24
+    //shell:>create-attraction --name "Montaña rusa" --minHeightCm 120 --capacity 24
     @Command(name = "create-attraction", description = "Se crea una atracción")
     public Attraction createAttraction(@Option(required = true) String name,
                                        @Option Integer minHeightCm,

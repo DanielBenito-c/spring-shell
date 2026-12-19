@@ -21,7 +21,7 @@ public class ZoneCommand {
         this.validationHandler = validationHandler;
     }
 
-    // create-zone 1 2 -n "Fantasy Land" -t FANTASY
+    //shell:>create-zone --parkId 1 2 3 -n "Fantasy Land" -t FANTASY
     @Command(name = "create-zone", description = "Se crea una zona")
     public Zone createZone(@Option(required = true) Long parkId,
                            @Arguments List<Long> attractionIds,

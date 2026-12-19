@@ -45,8 +45,6 @@ public class Ticket {
     @Column(nullable = false)
     private BigDecimal price;
 
-    @NotNull(message = "purchaseDate es obligatorio")
-    @Column(nullable = false)
     private LocalDate purchaseDate;
 
     @NotNull(message = "validDate es obligatorio")
@@ -56,5 +54,9 @@ public class Ticket {
     public enum TicketType {
         STANDARD,
         FAST_PASS
+    }
+
+    public void onCreate() {
+        this.purchaseDate = LocalDate.now();
     }
 }
