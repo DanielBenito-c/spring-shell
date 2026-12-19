@@ -31,7 +31,7 @@ public class Zone {
 
     @Builder.Default
     @OneToMany
-    @JoinColumn(name = "zone_id", nullable = true)
+    @JoinColumn(name = "zone_id")
     private List<Attraction> attractions = new ArrayList<>();
 
     public void addAttraction(Attraction attraction) {

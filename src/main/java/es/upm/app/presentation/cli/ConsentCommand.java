@@ -27,7 +27,7 @@ public class ConsentCommand {
     public Consent createConsent(@Option(required = true, shortName = 'u') Long userId,
                                  @Option(required = true, shortName = 's') String source,
                                  @Option(required = true) ConsentPurpose purpose,
-                                 @Option(required = false) LocalDateTime revokedAt) {
+                                 @Option LocalDateTime revokedAt) {
 
         Consent consent = Consent.builder()
                 .user(User.builder().id(userId).build())
