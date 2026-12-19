@@ -1,6 +1,7 @@
 package es.upm.app.presentation.cli;
 
 import es.upm.app.data.model.Attraction;
+import es.upm.app.presentation.view.ReflectiveTableBuilder;
 import es.upm.app.services.AttractionService;
 import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.core.command.annotation.Option;
@@ -28,5 +29,11 @@ public class AttractionCommand {
                 .build();
         this.validationHandler.validate(attraction);
         return this.attractionService.create(attraction);
+    }
+
+    @Command(name = "list-attractions", description = "Lista todas las atracciones")
+    public String listAttractions() {
+        return new ReflectiveTableBuilder<>(this.attractionService.findAll().toList())
+                .render();
     }
 }
