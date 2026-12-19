@@ -44,4 +44,10 @@ public class UserCommand {
     public User readUser(@Option(required = true, shortName = 'i') Long id) {
         return this.userService.readUser(id);
     }
+
+    //shell:>delete-user -i id
+    @Command(name = "delete-user", description = "Borra un usuario por su id")
+    public void deleteUser(@Option(required = true, shortName = 'i') Long id) {
+        this.userService.deleteUser(id);
+    }
 }

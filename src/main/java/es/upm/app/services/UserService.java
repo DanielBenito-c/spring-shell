@@ -36,4 +36,9 @@ public class UserService {
         return this.userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("user not found with id: " + id));
     }
+
+    public void deleteUser(Long id) {
+        this.readUser(id);
+        this.userRepository.deleteById(id);
+    }
 }
