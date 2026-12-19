@@ -9,6 +9,8 @@ import es.upm.app.data.repositories.UserRepository;
 import es.upm.app.services.exceptions.NotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.util.stream.Stream;
+
 @Service
 public class TicketService {
     private final TicketRepository ticketRepository;
@@ -34,5 +36,9 @@ public class TicketService {
         ticket.setPark(park);
         ticket.onCreate();
         return this.ticketRepository.save(ticket);
+    }
+
+    public Stream<Ticket> findAll() {
+        return this.ticketRepository.findAll().stream();
     }
 }

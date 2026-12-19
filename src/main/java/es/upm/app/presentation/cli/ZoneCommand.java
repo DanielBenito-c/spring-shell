@@ -1,6 +1,5 @@
 package es.upm.app.presentation.cli;
 
-import es.upm.app.data.model.Attraction;
 import es.upm.app.data.model.Zone;
 import es.upm.app.presentation.view.ReflectiveTableBuilder;
 import es.upm.app.services.ZoneService;
@@ -9,7 +8,6 @@ import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.core.command.annotation.Option;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
 import java.util.List;
 
 @Component
