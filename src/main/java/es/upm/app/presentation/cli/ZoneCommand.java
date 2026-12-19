@@ -23,12 +23,13 @@ public class ZoneCommand {
 
     // create-zone 1 2 -n "Fantasy Land" -t FANTASY
     @Command(name = "create-zone", description = "Se crea una zona")
-    public Zone createZone(@Arguments List<Long> attractionIds,
+    public Zone createZone(@Option(required = true) Long parkId,
+                           @Arguments List<Long> attractionIds,
                            @Option(required = true, shortName = 'n') String name,
                            @Option(required = true, shortName = 't') String theme) {
 
         Zone zone = Zone.builder().name(name).theme(theme).build();
         this.validationHandler.validate(zone);
-        return this.zoneService.create(zone, attractionIds);
+        return this.zoneService.create(parkId, zone, attractionIds);
     }
 }
