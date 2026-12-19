@@ -1,6 +1,7 @@
 package es.upm.app.presentation.cli;
 
 import es.upm.app.data.model.Park;
+import es.upm.app.presentation.view.ReflectiveTableBuilder;
 import es.upm.app.services.ParkService;
 import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.core.command.annotation.Option;
@@ -29,5 +30,11 @@ public class ParkCommand {
         Park park = new Park(name, address, openingTime, closingTime, zoneName, zoneTheme);
         this.validationHandler.validate(park);
         return this.parkService.create(park);
+    }
+
+    @Command(name = "list-parks", description = "Lista todos los parques")
+    public String listParks() {
+        return new ReflectiveTableBuilder<>(this.parkService.findAll().toList())
+                .render();
     }
 }
