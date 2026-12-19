@@ -39,9 +39,9 @@ public class UserCommand {
                 .render();
     }
 
+    //shell:>read-user -i id
     @Command(name = "read-user", description = "Devuelve un usuario por su id")
     public User readUser(@Option(required = true, shortName = 'i') Long id) {
         return this.userService.readUser(id);
     }
-
 }
