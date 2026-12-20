@@ -8,6 +8,7 @@ import org.springframework.shell.core.command.annotation.Option;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Component
 public class UserCommand {
@@ -56,6 +57,12 @@ public class UserCommand {
     public String findUsersByName(@Option(required = true, shortName = 'n') String name) {
         return new ReflectiveTableBuilder<>(this.userService.findUsersByName(name).toList())
                 .render();
+    }
+
+    //shell:>find-users-email-by-name -n Nombre
+    @Command(name = "find-users-email-by-name", description = "Lista los correos de usuarios con ese nombre")
+    public List<String> findUsersEmailByName(@Option(required = true, shortName = 'n') String name) {
+        return this.userService.findUsersEmailByName(name);
     }
 
     //shell:>delete-user -i id
