@@ -48,4 +48,14 @@ public class TicketCommand {
         return new ReflectiveTableBuilder<>(this.ticketService.findAll().toList())
                 .render();
     }
+
+    @Command(name = "find-tickets-by-user-park-type", description = "Busca tickets de un usuario y parque por tipo")
+    public String findTicketsByUserParkType(@Option(required = true) String userName,
+                                            @Option(required = true) String parkName,
+                                            @Option(required = true) Ticket.TicketType ticketType) {
+        return new ReflectiveTableBuilder<>(this.ticketService
+                .findByUserNameAndParkNameAndType(userName, parkName, ticketType)
+                .toList())
+                .render();
+    }
 }
