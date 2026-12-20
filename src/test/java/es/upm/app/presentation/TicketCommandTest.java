@@ -159,4 +159,20 @@ class TicketCommandTest {
         assertTrue(table.contains("User(id=" + user.getId() + ")"));
         assertTrue(table.contains("Park(id=" + park.getId() + ")"));
     }
+
+    @Test
+    void testFindTicketsByUserParkType() {
+        User user = persistUser("ticket-command-filter@upm.es");
+        Park park = persistPark("Ticket Command Filter Park");
+        ticketCommand.createTicket(user.getId(), park.getId(), Ticket.TicketType.STANDARD,
+                new BigDecimal("29.90"), LocalDate.now().plusDays(1).toString());
+        ticketCommand.createTicket(user.getId(), park.getId(), Ticket.TicketType.FAST_PASS,
+                new BigDecimal("49.90"), LocalDate.now().plusDays(1).toString());
+
+        String table = ticketCommand.findTicketsByUserParkType(
+                "ticket-command-user", "Ticket Command Filter Park", Ticket.TicketType.STANDARD);
+
+        assertTrue(table.contains("STANDARD"));
+        assertFalse(table.contains("FAST_PASS"));
+    }
 }
