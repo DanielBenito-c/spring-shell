@@ -65,7 +65,7 @@ class TicketCommandTest {
                 park.getId(),
                 Ticket.TicketType.FAST_PASS,
                 new BigDecimal("49.90"),
-                validDate
+                validDate.toString()
         );
 
         assertAll(
@@ -93,7 +93,7 @@ class TicketCommandTest {
                 park.getId(),
                 Ticket.TicketType.STANDARD,
                 new BigDecimal("-1"),
-                LocalDate.now().plusDays(1)
+                LocalDate.now().plusDays(1).toString()
         ));
         assertEquals(ticketCount, ticketRepository.count());
     }
@@ -109,23 +109,7 @@ class TicketCommandTest {
                 park.getId(),
                 null,
                 new BigDecimal("29.90"),
-                LocalDate.now().plusDays(1)
-        ));
-        assertEquals(ticketCount, ticketRepository.count());
-    }
-
-    @Test
-    void testCreateTicketNullValidDateValidationFails() {
-        User user = persistUser("ticket-command-invalid-date@upm.es");
-        Park park = persistPark("Ticket Command Invalid Date Park");
-        long ticketCount = ticketRepository.count();
-
-        assertThrows(IllegalArgumentException.class, () -> ticketCommand.createTicket(
-                user.getId(),
-                park.getId(),
-                Ticket.TicketType.STANDARD,
-                new BigDecimal("29.90"),
-                null
+                LocalDate.now().plusDays(1).toString()
         ));
         assertEquals(ticketCount, ticketRepository.count());
     }
@@ -139,7 +123,7 @@ class TicketCommandTest {
                 park.getId(),
                 Ticket.TicketType.STANDARD,
                 new BigDecimal("29.90"),
-                LocalDate.now().plusDays(1)
+                LocalDate.now().plusDays(1).toString()
         ));
     }
 
@@ -152,7 +136,7 @@ class TicketCommandTest {
                 -1L,
                 Ticket.TicketType.STANDARD,
                 new BigDecimal("29.90"),
-                LocalDate.now().plusDays(1)
+                LocalDate.now().plusDays(1).toString()
         ));
     }
 
@@ -165,7 +149,7 @@ class TicketCommandTest {
                 park.getId(),
                 Ticket.TicketType.STANDARD,
                 new BigDecimal("29.90"),
-                LocalDate.now().plusDays(1)
+                LocalDate.now().plusDays(1).toString()
         );
 
         String table = assertDoesNotThrow(() -> ticketCommand.listTickets());

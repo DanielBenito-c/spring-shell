@@ -28,7 +28,7 @@ public class TicketCommand {
                                @Option(required = true, shortName = 'p') Long parkId,
                                @Option(required = true) Ticket.TicketType type,
                                @Option(required = true) BigDecimal price,
-                               @Option(required = true) LocalDate validDate) {
+                               @Option(required = true) String validDate) {
 
         Park park = Park.builder().build();
         park.setId(parkId);
@@ -37,7 +37,7 @@ public class TicketCommand {
                 .park(park)
                 .type(type)
                 .price(price)
-                .validDate(validDate)
+                .validDate(LocalDate.parse(validDate))
                 .build();
         this.validationHandler.validate(ticket);
         return this.ticketService.create(ticket);
