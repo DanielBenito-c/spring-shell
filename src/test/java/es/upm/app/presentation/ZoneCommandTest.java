@@ -73,7 +73,8 @@ class ZoneCommandTest {
         Zone persisted = persistedZone(park, "Fantasy Land");
 
         assertAll(
-                () -> assertNotNull(persisted.getId()),
+                () -> assertNotNull(created.getId()),
+                () -> assertEquals(persisted.getId(), created.getId()),
                 () -> assertEquals("Fantasy Land", created.getName()),
                 () -> assertEquals("FANTASY", created.getTheme()),
                 () -> assertEquals(2, created.getAttractions().size()),

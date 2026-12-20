@@ -40,7 +40,7 @@ public class ZoneService {
         attractions.forEach(newZone::addAttraction);
 
         this.parkRepository.save(park);
-        return newZone;
+        return park.getZones().getLast();
     }
 
     public Stream<Zone> findAll() {
