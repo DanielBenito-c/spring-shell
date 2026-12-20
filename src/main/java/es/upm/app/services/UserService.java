@@ -37,6 +37,11 @@ public class UserService {
                 .orElseThrow(() -> new NotFoundException("user not found with id: " + id));
     }
 
+    public User findUserByEmail(String email) {
+        return this.userRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("user not found with email: " + email));
+    }
+
     public void deleteUser(Long id) {
         this.readUser(id);
         this.userRepository.deleteById(id);

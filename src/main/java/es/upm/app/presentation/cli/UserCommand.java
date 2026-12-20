@@ -45,6 +45,12 @@ public class UserCommand {
         return this.userService.readUser(id);
     }
 
+    //shell:>find-user-by-email -e correo
+    @Command(name = "find-user-by-email", description = "Devuelve un usuario por su correo electrónico")
+    public User findUserByEmail(@Option(required = true, shortName = 'e') String email) {
+        return this.userService.findUserByEmail(email);
+    }
+
     //shell:>delete-user -i id
     @Command(name = "delete-user", description = "Borra un usuario por su id")
     public void deleteUser(@Option(required = true, shortName = 'i') Long id) {
