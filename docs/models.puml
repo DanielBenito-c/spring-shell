@@ -73,7 +73,7 @@ package data.models {
     Ticket "0..*" --> "1" User : comprado
     Ticket "0..*" -up-> "1" Park : acceso
 
-    Consent "1" o--> "1   " User : aceptado
+    Consent "1" o--> "0..1   " User : aceptado
 
 }
 
