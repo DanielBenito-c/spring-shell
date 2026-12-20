@@ -3,6 +3,8 @@ package es.upm.app.data.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 
@@ -35,8 +37,8 @@ public class Consent {
     @Column(nullable = false)
     private ConsentPurpose purpose;
 
-    @NotNull
-    @OneToOne(optional = false)
+    @OneToOne
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private User user;
 
     public void onCreate() {

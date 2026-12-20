@@ -26,7 +26,7 @@ class ConsentTest {
         try (var factory = Validation.buildDefaultValidatorFactory()) {
             var properties = factory.getValidator().validate(new Consent()).stream()
                     .map(violation -> violation.getPropertyPath().toString()).collect(Collectors.toSet());
-            assertEquals(Set.of("source", "purpose", "user"), properties);
+            assertEquals(Set.of("source", "purpose"), properties);
         }
     }
 
@@ -83,9 +83,9 @@ class ConsentTest {
     }
 
     @Test
-    void testNullUserIsInvalid() {
+    void testNullUserIsValid() {
         Set<String> properties = invalidProperties(validConsent().user(null).build());
-        assertEquals(Set.of("user"), properties);
+        assertTrue(properties.isEmpty());
     }
 
     @ParameterizedTest
