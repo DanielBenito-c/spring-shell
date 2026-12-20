@@ -51,6 +51,13 @@ public class UserCommand {
         return this.userService.findUserByEmail(email);
     }
 
+    //shell:>find-users-by-name -n Nombre
+    @Command(name = "find-users-by-name", description = "Lista los usuarios con ese nombre")
+    public String findUsersByName(@Option(required = true, shortName = 'n') String name) {
+        return new ReflectiveTableBuilder<>(this.userService.findUsersByName(name).toList())
+                .render();
+    }
+
     //shell:>delete-user -i id
     @Command(name = "delete-user", description = "Borra un usuario por su id")
     public void deleteUser(@Option(required = true, shortName = 'i') Long id) {

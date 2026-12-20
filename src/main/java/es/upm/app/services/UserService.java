@@ -26,6 +26,10 @@ public class UserService {
         return this.userRepository.findAll().stream();
     }
 
+    public Stream<User> findUsersByName(String name) {
+        return this.userRepository.findByName(name).stream();
+    }
+
     private void assertUniqueEmail(String email) {
         if (email != null && this.userRepository.findByEmail(email).isPresent()) {
             throw new ConflictException("email already exists: " + email);
