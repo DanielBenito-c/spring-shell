@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Builder
 @Data //@ToString, @EqualsAndHashCode, @Getter, @Setter, @RequiredArgsConstructor
-@ToString
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor  // required by JPA
 @AllArgsConstructor  // required by Lombok - Builder
