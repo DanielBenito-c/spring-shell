@@ -23,11 +23,18 @@ public class ParkCommand {
     @Command(name = "create-park", description = "Se crea un parque con su zona inicial")
     public Park createPark(@Option(required = true, shortName = 'n') String name,
                            @Option(required = true, shortName = 'a') String address,
-                           @Option(required = true) LocalTime openingTime,
-                           @Option(required = true) LocalTime closingTime,
+                           @Option(required = true) String openingTime,
+                           @Option(required = true) String closingTime,
                            @Option(required = true) String zoneName,
                            @Option(required = true) String zoneTheme) {
-        Park park = new Park(name, address, openingTime, closingTime, zoneName, zoneTheme);
+        Park park = new Park(
+                name,
+                address,
+                LocalTime.parse(openingTime),
+                LocalTime.parse(closingTime),
+                zoneName,
+                zoneTheme
+        );
         this.validationHandler.validate(park);
         return this.parkService.create(park);
     }

@@ -31,8 +31,8 @@ class ParkCommandTest {
         Park created = parkCommand.createPark(
                 "Park Command",
                 "Calle 1",
-                LocalTime.of(9, 0),
-                LocalTime.of(21, 0),
+                "09:00",
+                "21:00",
                 "Fantasy",
                 "FANTASY"
         );
@@ -60,8 +60,8 @@ class ParkCommandTest {
         assertThrows(IllegalArgumentException.class, () -> parkCommand.createPark(
                 " ",
                 "Calle 1",
-                LocalTime.of(9, 0),
-                LocalTime.of(21, 0),
+                "09:00",
+                "21:00",
                 "Fantasy",
                 "FANTASY"
         ));
@@ -75,8 +75,8 @@ class ParkCommandTest {
         assertThrows(IllegalArgumentException.class, () -> parkCommand.createPark(
                 "Park Command",
                 "Calle 1",
-                LocalTime.of(9, 0),
-                LocalTime.of(21, 0),
+                "09:00",
+                "21:00",
                 " ",
                 "FANTASY"
         ));
@@ -88,8 +88,8 @@ class ParkCommandTest {
         Park created = parkCommand.createPark(
                 "Park Command List",
                 "Calle 1",
-                LocalTime.of(9, 0),
-                LocalTime.of(21, 0),
+                "09:00",
+                "21:00",
                 "Fantasy",
                 "FANTASY"
         );
