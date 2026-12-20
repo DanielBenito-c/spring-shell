@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 
 @Builder
 @Data //@ToString, @EqualsAndHashCode, @Getter, @Setter, @RequiredArgsConstructor
+@ToString
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor  // required by JPA
 @AllArgsConstructor  // required by Lombok - Builder
@@ -17,6 +18,7 @@ public class Consent {
     @Id
     @GeneratedValue
     @EqualsAndHashCode.Include
+    @ToString.Include
     private Long id;
 
     @Column(nullable = false)

@@ -11,6 +11,7 @@ import java.util.Objects;
 
 @Builder
 @Data //@ToString, @EqualsAndHashCode, @Getter, @Setter, @RequiredArgsConstructor
+@ToString
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)  //solo ID
 @NoArgsConstructor  // required by JPA
 @AllArgsConstructor  // required by Lombok - Builder
@@ -24,6 +25,7 @@ public class User {
     @Id
     @GeneratedValue
     @EqualsAndHashCode.Include
+    @ToString.Include
     private Long id;
 
     @NotBlank(message = "name es obligatorio")

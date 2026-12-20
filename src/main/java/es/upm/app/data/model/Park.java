@@ -13,6 +13,7 @@ import java.util.List;
 
 
 @Data //@ToString, @EqualsAndHashCode, @Getter, @Setter, @RequiredArgsConstructor
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)  // required by JPA
 @Entity
@@ -22,6 +23,7 @@ public class Park {
     @Id
     @GeneratedValue
     @EqualsAndHashCode.Include
+    @ToString.Include
     private Long id;
 
     @NotBlank(message = "name es obligatorio")

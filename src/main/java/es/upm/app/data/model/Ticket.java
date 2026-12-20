@@ -11,6 +11,7 @@ import java.time.LocalDate;
 
 @Builder
 @Data //@ToString, @EqualsAndHashCode, @Getter, @Setter, @RequiredArgsConstructor
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor  // required by JPA
 @AllArgsConstructor  // required by Lombok - Builder
@@ -22,6 +23,7 @@ public class Ticket {
     @Id
     @GeneratedValue
     @EqualsAndHashCode.Include
+    @ToString.Include
     private Long id;
 
     @NotNull(message = "user es obligatorio")

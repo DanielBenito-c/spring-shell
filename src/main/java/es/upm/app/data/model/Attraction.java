@@ -9,6 +9,7 @@ import lombok.*;
 
 @Builder
 @Data //@ToString, @EqualsAndHashCode, @Getter, @Setter, @RequiredArgsConstructor
+@ToString(onlyExplicitlyIncluded = true)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor  // required by JPA
 @AllArgsConstructor  // required by Lombok - Builder
@@ -19,6 +20,7 @@ public class Attraction {
     @Id
     @GeneratedValue
     @EqualsAndHashCode.Include
+    @ToString.Include
     private Long id;
 
     @NotBlank(message = "name es obligatorio")
