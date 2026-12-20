@@ -158,8 +158,21 @@ class TicketCommandTest {
 
     @Test
     void testListTicketsOk() {
+        User user = persistUser("ticket-command-list@upm.es");
+        Park park = persistPark("Ticket Command List Park");
+        ticketCommand.createTicket(
+                user.getId(),
+                park.getId(),
+                Ticket.TicketType.STANDARD,
+                new BigDecimal("29.90"),
+                LocalDate.now().plusDays(1)
+        );
+
         String table = assertDoesNotThrow(() -> ticketCommand.listTickets());
+
         assertNotNull(table);
         assertFalse(table.isBlank());
+        assertTrue(table.contains("User(id=" + user.getId() + ")"));
+        assertTrue(table.contains("Park(id=" + park.getId() + ")"));
     }
 }

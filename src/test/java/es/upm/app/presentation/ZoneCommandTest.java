@@ -144,12 +144,15 @@ class ZoneCommandTest {
     @Test
     void testListZonesOk() {
         Park park = persistPark("Zone Command List Park");
-        zoneCommand.createZone(park.getId(), List.of(), "Listed Zone", "Theme");
+        Attraction attraction = persistAttraction("Listed Attraction");
+        zoneCommand.createZone(park.getId(), List.of(attraction.getId()), "Listed Zone", "Listed Theme");
 
         String table = assertDoesNotThrow(() -> zoneCommand.listZones());
 
         assertNotNull(table);
         assertFalse(table.isBlank());
         assertTrue(table.contains("Listed Zone"));
+        assertTrue(table.contains("Listed Theme"));
+        assertTrue(table.contains("Attraction(id=" + attraction.getId() + ")"));
     }
 }

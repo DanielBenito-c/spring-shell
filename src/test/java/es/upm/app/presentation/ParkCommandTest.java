@@ -85,7 +85,7 @@ class ParkCommandTest {
 
     @Test
     void testListParksOk() {
-        parkCommand.createPark(
+        Park created = parkCommand.createPark(
                 "Park Command List",
                 "Calle 1",
                 LocalTime.of(9, 0),
@@ -99,5 +99,6 @@ class ParkCommandTest {
         assertNotNull(table);
         assertFalse(table.isBlank());
         assertTrue(table.contains("Park Command List"));
+        assertTrue(table.contains("Zone(id=" + created.getZones().getFirst().getId() + ")"));
     }
 }
